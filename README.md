@@ -1,30 +1,60 @@
-# Weather Agent 示例
+# My Guide - AI 智能助手
 
-本示例演示如何：
+## 项目简介
 
-- 定义一个天气查询工具 `get_three_day_weather`（使用高德地图天气接口），
-- 定义一个简单的 Agent，使用模型 `deepseek-v4-flash` 并添加工具“天气查询”，
-- 使用模型触发工具调用并打印结果。
+My Guide 是一个基于 LangChain 和 LangGraph 构建的智能对话助手，支持多轮对话、工具调用（如网络搜索）和多模态输入（文本+图片）。项目采用流式响应机制，提供流畅的用户交互体验，并内置会话历史管理功能。
 
-准备工作：
+## 技术栈
 
-1. 在系统环境中设置以下变量：
-   - `AMAP_KEY`：高德地图 Web 服务 API Key
-   - `DEEPSEEK_API_KEY`：Deepseek API Key
-   可将它们写入 `.env` 文件，或者按系统方式设置环境变量。
+- **核心框架**：LangChain + LangGraph
+- **大语言模型**：通义千问系列（qwen3.7-plus），通过 DashScope API 调用
+- **数据库**：SQLite（会话持久化）
+- **Web 框架**：FastAPI
+- **依赖管理**：uv
+- **环境配置**：python-dotenv
 
-2. （可选）修改 `DEMO_ADCODE` 环境变量以改变示例查询的城市行政区编码，默认 `110000`（北京）。
+## 核心功能
 
-运行示例：
+- ✅ **智能对话**：基于大语言模型的自然语言对话
+- ✅ **工具调用**：集成网络搜索等外部工具
+- ✅ **多模态支持**：支持文本和图片混合输入
+- ✅ **流式响应**：实时输出对话内容，提升用户体验
+- ✅ **会话管理**：支持多会话隔离、历史记录查询和清空
+- ✅ **记忆持久化**：使用 SQLite 存储对话历史
 
-在 PowerShell 中：
+## 快速启动
 
-```powershell
-python .\agent_weather.py
+### 1. 环境准备
+
+确保已安装 Python 3.10+ 和 uv 包管理器。
+
+### 2. 安装依赖
+
+```bash
+uv sync
 ```
 
-文件说明：
+### 3. 配置环境变量
 
-- `agent_weather.py`：工具和 Agent 实现，包含 `get_three_day_weather` 和 `run_agent`。
-- `hello.py`：示例调用 deepseek-v4-flash 的简单示例（保留现有文件）。
+请确保你的api-key是正确的，需要配置的api-key已在.env.example文件中。
+
+
+### 4. 启动服务
+
+```bash
+uv run python app/main.py
+```
+
+服务将在 `http://localhost:8001` 启动。
+
+## 注意事项
+
+1. **API Key 配置**：确保在 `.env` 文件中正确配置密钥，不要将密钥提交到版本控制系统。
+
+2. **编码问题**：Windows 用户如遇编码问题，请设置环境变量 `PYTHONUTF8=1`。
+
+3. **数据库路径**：SQLite 数据库文件默认存储在 `app/db/` 目录下，确保该目录存在且有写入权限。
+
+4. **CORS 配置**：如需跨域访问，请在 `app/main.py` 中配置允许的源。
+
 
