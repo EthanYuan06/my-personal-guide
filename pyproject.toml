@@ -20,6 +20,8 @@ dependencies = [
     "cos-python-sdk-v5>=1.9.44",
     "langgraph-checkpoint-sqlite>=3.1.0",
     "logger>=1.4",
+    "dict>=2018.11.19",
+    "aiosqlite>=0.22.1",
 ]
 
 [[tool.uv.index]]

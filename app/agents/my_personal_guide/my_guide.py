@@ -6,9 +6,9 @@ from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage, AIMessageChunk, AIMessage
 
-from app.agents import memory_config
-from app.agents.system_prompt import system_prompt
-from app.agents.tools import web_search
+from app.agents.my_personal_guide import memory_config
+from app.agents.my_personal_guide.system_prompt import system_prompt
+from app.agents.my_personal_guide.tools import web_search
 from app.common.logger import logger
 
 # 加载环境变量

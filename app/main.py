@@ -1,9 +1,13 @@
 import os
-
+from contextlib import asynccontextmanager
+from app.api.v1 import sessions
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from langgraph_runtime_inmem import lifespan
+
+from app.agents.my_email_assistant.my_email_assistant import email_agent
 from app.api.v1 import chat
 from app.api.v1 import cos
 from app.common.logger import setup_logging
@@ -11,10 +15,19 @@ from app.common.logger import setup_logging
 # 初始化日志配置
 setup_logging()
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # 启动时初始化 checkpointer 和 agent
+    await email_agent.init()
+    yield
+    # 停机时，关闭连接
+    await email_agent.close()
+
 app = FastAPI(
     title="Personal Guide API",
     description="私人导游",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan
 )
 
 # 1. 配置跨域资源共享 (CORS)
@@ -30,6 +43,7 @@ app.add_middleware(
 # 2.挂载路由
 app.include_router(chat.router, prefix="/api/v1", tags=["对话"])
 app.include_router(cos.router, prefix="/api/v1", tags=["申请上传签名url"])
+app.include_router(sessions.router, prefix="/api/v1", tags=["会话管理"])
 
 # 3.挂载前端资源
 static_dir = os.path.join(os.path.dirname(__file__), "static")
